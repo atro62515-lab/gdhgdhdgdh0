@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ذكاء بلا حدود</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo', sans-serif;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+}
+
+.screen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:none;
+}
+
+.screen img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.active{
+    display:block;
+}
+
+/* ازرار مخفية فوق الصورة */
+.hidden-btn{
+    position:absolute;
+    cursor:pointer;
+}
+
+/* زر ابدأ اللعب */
+#startBtn{
+    bottom:32%;
+    left:50%;
+    transform:translateX(-50%);
+    width:300px;
+    height:90px;
+}
+
+/* زر المتجر */
+#storeBtn{
+    bottom:20%;
+    left:60%;
+    width:200px;
+    height:70px;
+}
+
+/* زر الانجازات */
+#achBtn{
+    bottom:20%;
+    left:25%;
+    width:200px;
+    height:70px;
+}
+
+/* زر رجوع */
+#backBtn{
+    top:20px;
+    left:20px;
+    width:150px;
+    height:60px;
+}
+
+/* رسالة */
+.popup{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#111;
+    padding:30px;
+    border-radius:20px;
+    color:white;
+    display:none;
+    text-align:center;
+    box-shadow:0 0 20px gold;
+}
+
+.popup button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    background:gold;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<!-- شاشة القائمة -->
+<div id="menu" class="screen active">
+    <img src="menu.jpg">
+
+    <div id="startBtn" class="hidden-btn"></div>
+    <div id="storeBtn" class="hidden-btn"></div>
+    <div id="achBtn" class="hidden-btn"></div>
+</div>
+
+<!-- شاشة المراحل -->
+<div id="levels" class="screen">
+    <img src="levels.jpg">
+    <div id="backBtn" class="hidden-btn"></div>
+</div>
+
+<!-- نافذة منبثقة -->
+<div id="popup" class="popup">
+    <div id="popupText"></div>
+    <button onclick="closePopup()">موافق</button>
+</div>
+
+<script>
+
+const menu = document.getElementById("menu");
+const levels = document.getElementById("levels");
+const popup = document.getElementById("popup");
+const popupText = document.getElementById("popupText");
+
+function showPopup(text){
+    popupText.innerText = text;
+    popup.style.display = "block";
+}
+
+function closePopup(){
+    popup.style.display = "none";
+}
+
+/* انتقال للقائمة */
+document.getElementById("startBtn").onclick = function(){
+    menu.classList.remove("active");
+    levels.classList.add("active");
+};
+
+/* متجر */
+document.getElementById("storeBtn").onclick = function(){
+    showPopup("المتجر قريباً 🔥");
+};
+
+/* انجازات */
+document.getElementById("achBtn").onclick = function(){
+    showPopup("نظام الإنجازات قيد التطوير ⭐");
+};
+
+/* رجوع */
+document.getElementById("backBtn").onclick = function(){
+    levels.classList.remove("active");
+    menu.classList.add("active");
+};
+
+</script>
+
+</body>
+</html>
